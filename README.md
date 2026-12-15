@@ -137,7 +137,7 @@ Only `sample` submits test prompts. The turn limit must match the plan. Collecti
 | Scoring | All 24 metrics have definitions, examples, and offline checks. |
 | Collection | Collect responses through Codex for P01, P02, P08 and P11 through P14. The other 17 metrics use imported observations. See the [record formats](docs/records.md). |
 | Evidence | All bundled cases and responses are synthetic. No live model results are included. |
-| Platforms | All 39 offline tests passed on Linux with Python 3.12 and 3.13. A Windows launcher is included. Native Windows verification is pending. |
+| Platforms | The 41 offline tests run on Linux and Windows in GitHub Actions. See the [verification runs](https://github.com/yuer-dsl/codex-probe/actions/workflows/offline.yml) for each commit. |
 
 Use `python3 probe.py test` to check the software and `python3 probe.py demo` to score all examples offline. The [test notes](docs/tests.md) describe the checks and their limits.
 

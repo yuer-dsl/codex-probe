@@ -5,15 +5,16 @@ permissions:
 jobs:
   check:
     strategy:
+      fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         py: ['3.11', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: ${{ matrix.py }}
       - run: python -B -X utf8 probe.py test
@@ -21,3 +22,11 @@ jobs:
       - run: git diff --exit-code -- index.html
       - run: python -B -X utf8 tools/check_contributions.py
       - run: python -B -X utf8 tools/bundle.py --check
+      - run: python -B -X utf8 skills/codex-probe/scripts/probe.py test
+      - name: Check Linux launcher
+        if: runner.os == 'Linux'
+        run: sh run.sh
+      - name: Check Windows launcher
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: RUN.cmd < NUL

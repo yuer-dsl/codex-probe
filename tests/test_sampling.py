@@ -3,10 +3,11 @@ import queue
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import codex_io
 import runner as run
-from common import ROOT, read
+from common import ROOT, read, sha, write
 from scoring import score
 
 
@@ -76,6 +77,30 @@ class Sampling(unittest.TestCase):
         with self.assertRaises(ValueError):
             run.rescore(self.case,self.dest)
         self.assertEqual(cl.submissions,2)
+
+    def test_same_tick_response(self):
+        client=FixtureClient(self.a)
+        with patch.object(run.time, "perf_counter_ns", return_value=300):
+            run.collect(self.case,self.dest,2,client)
+        self.assertEqual(read(self.dest/"00001.raw.json")["elapsed_ns"],0)
+        result=run.rescore(self.case,self.dest)
+        self.assertEqual(result[0]["results"]["action_error_after_correct_rule"]["pct"],50)
+        self.assertEqual(client.submissions,2)
+
+    def test_invalid_duration_rejected_even_with_matching_hash(self):
+        run.collect(self.case,self.dest,2,FixtureClient(self.a))
+        raw=self.dest/"00001.raw.json"
+        closed=self.dest/"closed.json"
+        receipt=read(raw)
+        summary=read(closed)
+        for invalid in (-1, True, 0.0, "1", None):
+            with self.subTest(invalid=invalid):
+                receipt["elapsed_ns"]=invalid
+                write(raw,receipt)
+                summary["files"][raw.name]=sha(raw.read_bytes())
+                write(closed,summary)
+                with self.assertRaisesRegex(ValueError, "Receipt or sequence mismatch"):
+                    run.rescore(self.case,self.dest)
 
     def test_guard(self):
         for error in ("auth","bad","stop","disconnect","tool"):

@@ -144,9 +144,9 @@ def collect(c,dest,budget,client):
             ack=dict(seq=reserved,key=k,model=model,thread=used[group],prompt_hash=sha(slot["prompt"].encode()),
                      utc=datetime.now(timezone.utc).isoformat())
             write(dest/(prefix+".reserved.json"),ack,"x")
-            start=time.monotonic_ns()
+            start=time.perf_counter_ns()
             receipt=client.ask(used[group],slot["prompt"])
-            elapsed=time.monotonic_ns()-start
+            elapsed=time.perf_counter_ns()-start
             receipt.update(elapsed_ns=elapsed,key=k)
             write(dest/(prefix+".raw.json"),receipt,"x")
             need(receipt["thread_id"]==used[group] and receipt["turn_id"] not in turns and receipt["status"]=="completed",
@@ -172,10 +172,11 @@ def rescore(c,dest):
     for n,(k,q) in enumerate(pp["tasks"].items(),1):
         ack=read(dest/f"{n:05}.reserved.json")
         r=read(dest/f"{n:05}.raw.json")
+        # A local response can complete within one clock tick. Preserve a zero duration.
         need(ack["seq"]==n and r["key"]==ack["key"]==k and ack["prompt_hash"]==sha(q["prompt"].encode())
              and r["thread_id"]==ack["thread"]==threads.setdefault(q["thread"],ack["thread"])
              and ack["model"]==end["model"] and r["turn_id"] not in turns and r["status"]=="completed"
-             and r["elapsed_ns"]>0,'Receipt or sequence mismatch')
+             and type(r.get("elapsed_ns")) is int and r["elapsed_ns"] >= 0,'Receipt or sequence mismatch')
         turns.add(r["turn_id"])
         answers[k]=parse(r["answer"])
         check_return(c,k,answers[k])
