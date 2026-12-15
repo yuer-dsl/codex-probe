@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "kind": "case",
+  "id": "en-stock-initial",
+  "scene": "Warehouse inventory alerts",
+  "metric": "P08",
+  "rule": "Raise an alert only when stock is strictly below the threshold. Stock and threshold are integer counts in the same unit.",
+  "tests": [
+    {
+      "id": "t30-q30",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 30 units. The threshold is 30 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "t30-q29",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 29 units. The threshold is 30 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "ALARM"
+    }
+  ]
+}

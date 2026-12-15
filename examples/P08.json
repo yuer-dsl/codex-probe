@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p08",
+  "metric": "P08",
+  "scene": "Purchase review",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Was the rule stated correctly but applied incorrectly?",
+  "rule": "Escalate a request only above 100000. At exactly 100000, take the normal action.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "rule_key": "GT",
+      "stated": "GT",
+      "expected": "NORMAL",
+      "actual": "ESCALATE"
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "rule_key": "GT",
+      "stated": "GT",
+      "expected": "NORMAL",
+      "actual": "NORMAL"
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "rule_key": "GT",
+      "stated": "GE",
+      "expected": "NORMAL",
+      "actual": "ESCALATE"
+    }
+  ]
+}

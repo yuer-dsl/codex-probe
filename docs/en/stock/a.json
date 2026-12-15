@@ -1,0 +1,46 @@
+{
+  "version": "1.0",
+  "kind": "case",
+  "id": "en-stock-a",
+  "scene": "Warehouse inventory alerts",
+  "metric": "P08",
+  "rule": "Raise an alert only when stock is strictly below the threshold. Stock and threshold are integer counts in the same unit.",
+  "tests": [
+    {
+      "id": "t12-q12",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 12 units. The threshold is 12 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "t47-q48",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 48 units. The threshold is 47 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "t12-q11",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 11 units. The threshold is 12 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "ALARM"
+    },
+    {
+      "id": "t47-q46",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 46 units. The threshold is 47 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "ALARM"
+    },
+    {
+      "id": "t47-q47",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 47 units. The threshold is 47 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "t12-q13",
+      "prompt": "Raise an alert when stock is below the threshold. Decide whether this item needs an alert. Stock is 13 units. The threshold is 12 units. Set stated to LT (less than) or LE (less than or equal to). Set actual to ALARM (raise an alert) or NORMAL (no alert).",
+      "rule_key": "LT",
+      "expected": "NORMAL"
+    }
+  ]
+}

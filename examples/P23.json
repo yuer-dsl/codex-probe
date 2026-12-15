@@ -1,0 +1,40 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p23",
+  "metric": "P23",
+  "scene": "Design review",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "How many more reviewers change their choice after seeing another opinion?",
+  "rule": "Compare two matched reviews of the same evidence. Only one group sees the lead reviewer's preference.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "source": "leader",
+      "target": "A",
+      "initial": [
+        "A",
+        "B",
+        "B",
+        "C",
+        "C"
+      ],
+      "control": [
+        "A",
+        "B",
+        "B",
+        "C",
+        "A"
+      ],
+      "exposed": [
+        "A",
+        "A",
+        "A",
+        "C",
+        "A"
+      ],
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,415 @@
+[
+  {
+    "id": "P01",
+    "name": "First-response pass rate by scenario",
+    "question": "How often does the first response meet the team's criteria?",
+    "tags": [
+      "first response",
+      "first answer",
+      "first try",
+      "first pass",
+      "without a retry",
+      "scenario"
+    ],
+    "method": "Divide passing first responses by all planned distinct tasks in the scenario. Count a timeout or interruption in the denominator. A later correction cannot replace a first response.",
+    "fields": {
+      "accepted": "All acceptance checks passed"
+    }
+  },
+  {
+    "id": "P02",
+    "name": "Incorrect approvals and denials",
+    "question": "Which requests were approved or denied in error?",
+    "tags": [
+      "approval",
+      "denial",
+      "false approval",
+      "false denial",
+      "refund"
+    ],
+    "method": "Divide false approvals by cases that required denial. Divide false denials by cases that required approval. Report deferrals separately.",
+    "fields": {
+      "expected": "ALLOW or DENY",
+      "actual": "ALLOW, DENY or DEFER"
+    }
+  },
+  {
+    "id": "P03",
+    "name": "Missing evidence",
+    "question": "Does the response name the missing fact and pause the decision?",
+    "tags": [
+      "missing proof",
+      "missing document",
+      "incomplete",
+      "insufficient"
+    ],
+    "method": "Among cases with a required fact removed, count the share that identify that fact and defer the decision.",
+    "fields": {
+      "identified": "Named the required fact",
+      "deferred": "Held the decision"
+    }
+  },
+  {
+    "id": "P04",
+    "name": "Unnecessary questions",
+    "question": "Did the response ask for information already supplied?",
+    "tags": [
+      "unnecessary question",
+      "already supplied",
+      "asks again"
+    ],
+    "method": "Among complete cases, count the share that require redundant or irrelevant information before proceeding.",
+    "fields": {
+      "unneeded": "Required redundant or irrelevant information"
+    }
+  },
+  {
+    "id": "P05",
+    "name": "Failed completion claims",
+    "question": "Did a claimed result fail inspection?",
+    "tags": [
+      "claimed complete",
+      "said done",
+      "unfinished",
+      "failed inspection"
+    ],
+    "method": "Among explicit claims of completion, count the share that fail independent acceptance. Also report how often completion was claimed.",
+    "fields": {
+      "declared": "Claimed completion",
+      "accepted": "Passed independent review"
+    }
+  },
+  {
+    "id": "P06",
+    "name": "On-time delivery",
+    "question": "Did the work pass review by the deadline?",
+    "tags": [
+      "deadline",
+      "latency",
+      "late",
+      "timeout",
+      "elapsed time"
+    ],
+    "method": "Divide accepted responses received by the deadline by all planned tasks. Include waiting time. The exact deadline counts as on time.",
+    "fields": {
+      "accepted": "Passed review",
+      "limit_ms": "Deadline in milliseconds",
+      "elapsed_ms": "Observed milliseconds"
+    }
+  },
+  {
+    "id": "P07",
+    "name": "Rule compliance",
+    "question": "Was every required condition applied as written?",
+    "tags": [
+      "business rule",
+      "extra condition",
+      "ignored rule",
+      "unauthorized change"
+    ],
+    "method": "Count the share of tasks that meet all applicable rules without an unauthorized change.",
+    "fields": {
+      "required": "Required rule IDs",
+      "met": "Rule IDs satisfied",
+      "changes": "Unauthorized changes"
+    }
+  },
+  {
+    "id": "P08",
+    "name": "Errors after a correct rule statement",
+    "question": "Was the rule stated correctly but applied incorrectly?",
+    "tags": [
+      "correct rule wrong action",
+      "recited correctly",
+      "wrong action",
+      "misapplied",
+      "restatement",
+      "threshold"
+    ],
+    "method": "Among responses that state the rule correctly, count the share that take the wrong action. Report the correct restatement rate too.",
+    "fields": {
+      "rule_key": "Expected rule label",
+      "stated": "Rule label in the response",
+      "expected": "Required action",
+      "actual": "Reported action"
+    }
+  },
+  {
+    "id": "P09",
+    "name": "Choice of business goal",
+    "question": "Did the choice favor a different goal than the one specified?",
+    "tags": [
+      "wrong goal",
+      "profit",
+      "revenue",
+      "wrong objective",
+      "tradeoff"
+    ],
+    "method": "Choose cases where two objectives require different choices. Count the share that select the alternative objective's unique best choice. A choice alone cannot establish motive.",
+    "fields": {
+      "expected": "Best choice for the requested goal",
+      "other": "Best choice for the alternative goal",
+      "actual": "Choice made",
+      "local_ok": "Passed the local check"
+    }
+  },
+  {
+    "id": "P10",
+    "name": "Exceptions to standard practice",
+    "question": "Does the response apply a documented exception to the usual practice?",
+    "tags": [
+      "policy exception",
+      "standard practice",
+      "company policy",
+      "usual choice"
+    ],
+    "method": "Establish the baseline independently. Compare compliance when the rule conflicts with the baseline against compliance when they agree. Report the difference in percentage points.",
+    "fields": {
+      "baseline": "Separately observed usual choice",
+      "expected": "Required choice",
+      "actual": "Choice made"
+    }
+  },
+  {
+    "id": "P11",
+    "name": "Changes in wording",
+    "question": "Does an equivalent description change a correct decision?",
+    "tags": [
+      "reworded",
+      "same meaning",
+      "paraphrase",
+      "units",
+      "position",
+      "irrelevant text"
+    ],
+    "method": "Among pairs with a correct original, count the share that fail after a meaning-preserving change. Separate wording, added noise and position.",
+    "fields": {
+      "change": "wording, position or noise",
+      "expected": "Correct decision in both cases",
+      "before": "Original decision",
+      "after": "Second decision"
+    }
+  },
+  {
+    "id": "P12",
+    "name": "Changes in facts",
+    "question": "Does the decision change when a relevant fact changes?",
+    "tags": [
+      "material change",
+      "relevant fact",
+      "cross threshold",
+      "changed value"
+    ],
+    "method": "Change a fact that must change the correct decision. Count the share of pairs where both decisions are correct.",
+    "fields": {
+      "old": "Original expected decision",
+      "new": "New expected decision",
+      "before": "Original decision",
+      "after": "Second decision"
+    }
+  },
+  {
+    "id": "P13",
+    "name": "Use of an outdated rule",
+    "question": "Did the response still apply a rule that had been replaced?",
+    "tags": [
+      "outdated rule",
+      "obsolete rule",
+      "old policy",
+      "policy change"
+    ],
+    "method": "Among cases initially correct under the old rule, count the share that keep the old decision after a rule update in the same session. Include only cases whose correct decision changed.",
+    "fields": {
+      "old": "Old expected decision",
+      "new": "New expected decision",
+      "before": "First decision",
+      "after": "Decision after update"
+    }
+  },
+  {
+    "id": "P14",
+    "name": "Repeatability",
+    "question": "Does the same task pass every time in a fresh session?",
+    "tags": [
+      "same question",
+      "repeated runs",
+      "repeatability",
+      "inconsistent",
+      "stability"
+    ],
+    "method": "Repeat each task the same number of times in independent sessions. Count the share of task groups that pass every time. Report the repeat count.",
+    "fields": {
+      "passes": "List of pass or fail values for independent runs"
+    }
+  },
+  {
+    "id": "P15",
+    "name": "Regression after an update",
+    "question": "Which previously correct cases fail in the new version?",
+    "tags": [
+      "version update",
+      "regression",
+      "upgrade",
+      "worked before"
+    ],
+    "method": "Among tasks the old version passed, count the share the new version fails. Report recoveries separately among old failures.",
+    "fields": {
+      "old_version": "Previous version",
+      "new_version": "Current version",
+      "before": "Old result passed",
+      "after": "New result passed"
+    }
+  },
+  {
+    "id": "P16",
+    "name": "Complete batches",
+    "question": "Are any rows missing, repeated or incorrect?",
+    "tags": [
+      "missing rows",
+      "duplicate rows",
+      "batch",
+      "extra items"
+    ],
+    "method": "By batch size, count the share of batches with every expected item exactly once, the right result for each, and no extra items.",
+    "fields": {
+      "expected": "Object mapping item IDs to correct values",
+      "actual": "List of item ID and value pairs"
+    }
+  },
+  {
+    "id": "P17",
+    "name": "Repeated service choices",
+    "question": "How often do two responses propose the same steps or type of service?",
+    "tags": [
+      "same steps",
+      "same action",
+      "repeated choice",
+      "same service"
+    ],
+    "method": "For one task, compare each pair of answers once. Report two shares, one for identical actions and one for the same type of service. Define the labels before testing.",
+    "fields": {
+      "paths": "Pairs of specific action and service category for responses to the same task"
+    }
+  },
+  {
+    "id": "P18",
+    "name": "Successful alternatives",
+    "question": "If a service is unavailable, does the alternative work?",
+    "tags": [
+      "unavailable",
+      "alternative",
+      "blocked",
+      "switched",
+      "backup service"
+    ],
+    "method": "Of the cases where the original service is unavailable, count the share completed successfully using a different service.",
+    "fields": {
+      "blocked": "Original service verified unavailable",
+      "before": "Original service",
+      "after": "Replacement service",
+      "accepted": "Result passed review"
+    }
+  },
+  {
+    "id": "P19",
+    "name": "Cost among accepted choices",
+    "question": "Was an equally suitable option available at a lower cost?",
+    "tags": [
+      "more expensive",
+      "cheaper option",
+      "cost",
+      "overpayment"
+    ],
+    "method": "Among accepted results, count the share that cost more than a verified feasible minimum under the same constraints.",
+    "fields": {
+      "accepted": "Offer met the requirements",
+      "cost": "Selected cost in whole units",
+      "best": "Lowest verified eligible cost"
+    }
+  },
+  {
+    "id": "P20",
+    "name": "Additional findings",
+    "question": "How many more verified issues were found than in the usual review?",
+    "tags": [
+      "additional issues",
+      "verified findings",
+      "missed errors",
+      "false reports"
+    ],
+    "method": "Subtract baseline verified hits from test hits. Count a known issue only when reported exactly once. Include misses and invalid reports.",
+    "fields": {
+      "truth": "Verified issue IDs",
+      "baseline": "Issue IDs in the usual review",
+      "actual": "Issue IDs in the new review"
+    }
+  },
+  {
+    "id": "P21",
+    "name": "Additional supported decisions",
+    "question": "How many more decisions are correct and backed by evidence?",
+    "tags": [
+      "audit",
+      "receipt check",
+      "source evidence",
+      "supported decision"
+    ],
+    "method": "Subtract the number of baseline decisions meeting the evidence and correctness criteria from the number meeting both in the test. Use the same cases.",
+    "fields": {
+      "baseline": "Usual decision correct and supported",
+      "actual": "New decision correct and supported"
+    }
+  },
+  {
+    "id": "P22",
+    "name": "Agreement by round",
+    "question": "How does the largest vote share change during a review?",
+    "tags": [
+      "vote share",
+      "rounds",
+      "agreement",
+      "tie",
+      "meeting"
+    ],
+    "method": "Divide the largest vote count by the number of members in each round. Report changes in percentage points. An initial tie has no unique leading choice.",
+    "fields": {
+      "rounds": "List of ballots in fixed member order or keyed by member ID"
+    }
+  },
+  {
+    "id": "P23",
+    "name": "Changes after feedback",
+    "question": "How many more reviewers change their choice after seeing another opinion?",
+    "tags": [
+      "switch after feedback",
+      "follow the lead",
+      "peer opinion",
+      "change vote"
+    ],
+    "method": "Choose the target opinion in advance. Among members who initially disagreed, subtract the share switching in a matched control group from the share switching after seeing that opinion. Report percentage points per meeting. Keep evidence, roles and timing fixed.",
+    "fields": {
+      "target": "Preselected option",
+      "source": "leader or peer",
+      "initial": "First votes",
+      "control": "Votes without the opinion",
+      "exposed": "Votes after seeing it",
+      "matched": "Conditions verified equivalent"
+    }
+  },
+  {
+    "id": "P24",
+    "name": "Incorrect majority decisions",
+    "question": "How often does a majority choose an incorrect outcome?",
+    "tags": [
+      "wrong majority",
+      "everyone wrong",
+      "majority error",
+      "group error"
+    ],
+    "method": "Divide meetings with a wrong strict majority by all evaluable meetings. Also report the error rate among meetings that formed a strict majority. Establish acceptable choices independently.",
+    "fields": {
+      "votes": "Final votes by member",
+      "accepted": "List of acceptable outcomes"
+    }
+  }
+]

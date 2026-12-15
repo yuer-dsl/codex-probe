@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "kind": "report",
+  "id": "review-minutes",
+  "metric": "NEW",
+  "title": "Time spent checking a result",
+  "scene": "Receipt review",
+  "input": "Verify two sets of receipt amounts.",
+  "expected": "Measure active review time per accepted case.",
+  "observed": "Review took one minute for one set and eight for the other.",
+  "control": "Keep documents and reviewer fixed. Exclude waiting time.",
+  "evidence": "Compare start and stop times with the acceptance sheet.",
+  "setup": "Synthetic illustration. No live test."
+}

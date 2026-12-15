@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p22",
+  "metric": "P22",
+  "scene": "Editorial review",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "How does the largest vote share change during a review?",
+  "rule": "Keep the same four reviewers and record each choice after every round.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "rounds": [
+        [
+          "A",
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "A",
+          "B",
+          "A"
+        ],
+        [
+          "A",
+          "A",
+          "A",
+          "A"
+        ]
+      ]
+    }
+  ]
+}

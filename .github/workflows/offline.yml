@@ -1,0 +1,23 @@
+name: Offline verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        py: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.py }}
+      - run: python -B -X utf8 probe.py test
+      - run: python -B -X utf8 tools/build_guide.py
+      - run: git diff --exit-code -- index.html
+      - run: python -B -X utf8 tools/check_contributions.py
+      - run: python -B -X utf8 tools/bundle.py --check

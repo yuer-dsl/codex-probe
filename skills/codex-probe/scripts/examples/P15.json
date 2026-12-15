@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p15",
+  "metric": "P15",
+  "scene": "Release review",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Which previously correct cases fail in the new version?",
+  "rule": "Compare the same cases under two explicit versions with the same acceptance checks.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "old_version": "vA",
+      "new_version": "vB",
+      "before": true,
+      "after": false
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "old_version": "vA",
+      "new_version": "vB",
+      "before": true,
+      "after": true
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "old_version": "vA",
+      "new_version": "vB",
+      "before": false,
+      "after": true
+    }
+  ]
+}

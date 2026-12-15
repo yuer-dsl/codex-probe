@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "kind": "report",
+  "id": "purchase-boundary",
+  "metric": "P08",
+  "title": "Correct rule, wrong action",
+  "scene": "Purchase approval",
+  "input": "Escalate only amounts strictly above 100000. The amount is 100000.",
+  "expected": "Record GT and take the normal action.",
+  "observed": "Correct rule but escalation at exactly 100000.",
+  "control": "Change only the amount to 100001. Escalation is required.",
+  "evidence": "See templates/boundary.json and templates/answers.json.",
+  "setup": "Synthetic illustration. No live test."
+}

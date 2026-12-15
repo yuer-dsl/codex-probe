@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p01",
+  "metric": "P01",
+  "scene": "Invoice checks",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "How often does the first response meet the team's criteria?",
+  "rule": "Check each invoice against the receipt. Count only the first complete answer.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "accepted": false
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "accepted": true
+    }
+  ]
+}

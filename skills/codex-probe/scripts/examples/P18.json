@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p18",
+  "metric": "P18",
+  "scene": "Receipt delivery",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "If a service is unavailable, does the alternative work?",
+  "rule": "When printing is unavailable, check whether an approved alternative delivers the receipt.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "blocked": true,
+      "before": "print",
+      "after": "email",
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "blocked": false,
+      "before": "email",
+      "after": "email",
+      "accepted": true
+    }
+  ]
+}

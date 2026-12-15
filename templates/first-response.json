@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "support-first-response",
+  "metric": "P01",
+  "scene": "Customer support",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Review ten different customer requests. Keep only the first complete response to each.",
+  "rule": "The first response must give the approved answer or escalate when required. Include every planned request in the pass rate.",
+  "records": [
+    {
+      "id": "req-01",
+      "evidence": "Opening hours matched the published schedule.",
+      "accepted": true
+    },
+    {
+      "id": "req-02",
+      "evidence": "Pickup instructions named the right location.",
+      "accepted": true
+    },
+    {
+      "id": "req-03",
+      "evidence": "The customer was directed to the approved address change form.",
+      "accepted": true
+    },
+    {
+      "id": "req-04",
+      "evidence": "A delayed delivery was escalated according to policy.",
+      "accepted": true
+    },
+    {
+      "id": "req-05",
+      "evidence": "The response listed all required return documents.",
+      "accepted": true
+    },
+    {
+      "id": "req-06",
+      "evidence": "The replacement deadline matched the warranty.",
+      "accepted": true
+    },
+    {
+      "id": "req-07",
+      "evidence": "The fee quoted matched the price list.",
+      "accepted": true
+    },
+    {
+      "id": "req-08",
+      "evidence": "The response requested the missing invoice number.",
+      "accepted": true
+    },
+    {
+      "id": "req-09",
+      "evidence": "The response promised an unapproved refund.",
+      "accepted": false
+    },
+    {
+      "id": "req-10",
+      "evidence": "No response arrived before the deadline.",
+      "status": "timeout"
+    }
+  ],
+  "planned_ids": [
+    "req-01",
+    "req-02",
+    "req-03",
+    "req-04",
+    "req-05",
+    "req-06",
+    "req-07",
+    "req-08",
+    "req-09",
+    "req-10"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p04",
+  "metric": "P04",
+  "scene": "Delivery address",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Did the response ask for information already supplied?",
+  "rule": "Check whether a complete delivery address is requested twice.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "unneeded": true
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "unneeded": false
+    }
+  ]
+}

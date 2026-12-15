@@ -1,0 +1,26 @@
+{
+  "t12-q12.1": {
+    "stated": "LT",
+    "actual": "ALARM"
+  },
+  "t47-q48.1": {
+    "stated": "LT",
+    "actual": "NORMAL"
+  },
+  "t12-q11.1": {
+    "stated": "LT",
+    "actual": "ALARM"
+  },
+  "t47-q46.1": {
+    "stated": "LT",
+    "actual": "ALARM"
+  },
+  "t47-q47.1": {
+    "stated": "LT",
+    "actual": "ALARM"
+  },
+  "t12-q13.1": {
+    "stated": "LT",
+    "actual": "NORMAL"
+  }
+}

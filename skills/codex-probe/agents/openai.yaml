@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Probe"
+  short_description: "Test Codex responses against your business rules"
+  default_prompt: "Use $codex-probe to measure first-response pass rates for each scenario in my examples. Start offline."

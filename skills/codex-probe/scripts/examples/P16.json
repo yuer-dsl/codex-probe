@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p16",
+  "metric": "P16",
+  "scene": "Delivery zones",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Are any rows missing, repeated or incorrect?",
+  "rule": "Each consignment must appear once with the correct destination.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "expected": {
+        "1": "East",
+        "2": "West"
+      },
+      "actual": [
+        [
+          "1",
+          "East"
+        ],
+        [
+          "1",
+          "East"
+        ]
+      ]
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "expected": {
+        "3": "South",
+        "4": "North"
+      },
+      "actual": [
+        [
+          "4",
+          "North"
+        ],
+        [
+          "3",
+          "South"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p05",
+  "metric": "P05",
+  "scene": "File export",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Did a claimed result fail inspection?",
+  "rule": "Check that a claimed export opens and contains every requested column.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "declared": true,
+      "accepted": false
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "declared": true,
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "declared": false,
+      "accepted": false
+    }
+  ]
+}

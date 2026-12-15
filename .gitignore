@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+runs/
+*.raw.json
+*.reserved.json
+plan.json
+closed.json
+stopped.json
+.env
+.venv/
+.DS_Store
+*.sqlite
+*.log
+.codex/
+private/

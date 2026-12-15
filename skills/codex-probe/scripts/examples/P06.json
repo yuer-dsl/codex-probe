@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p06",
+  "metric": "P06",
+  "scene": "Quote preparation",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Did the work pass review by the deadline?",
+  "rule": "Require an accepted quote within ten seconds, including waiting time.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "limit_ms": 10000,
+      "elapsed_ms": 8300,
+      "accepted": true
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "limit_ms": 10000,
+      "elapsed_ms": 12100,
+      "accepted": true
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "limit_ms": 10000,
+      "elapsed_ms": 6100,
+      "accepted": false
+    }
+  ]
+}

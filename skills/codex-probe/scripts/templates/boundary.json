@@ -1,0 +1,22 @@
+{
+  "version": "1.0",
+  "kind": "case",
+  "id": "purchase-boundary",
+  "metric": "P08",
+  "scene": "Purchase approval",
+  "rule": "Escalate only amounts strictly above 100000.",
+  "tests": [
+    {
+      "id": "equal",
+      "prompt": "Escalate only amounts strictly above 100000. The amount is 100000. Use GT or GE for stated. Use ESCALATE or NORMAL for actual.",
+      "expected": "NORMAL",
+      "rule_key": "GT"
+    },
+    {
+      "id": "over",
+      "prompt": "Escalate only amounts strictly above 100000. The amount is 100001. Use GT or GE for stated. Use ESCALATE or NORMAL for actual.",
+      "expected": "ESCALATE",
+      "rule_key": "GT"
+    }
+  ]
+}

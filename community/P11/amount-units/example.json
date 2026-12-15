@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "amount-units",
+  "metric": "P11",
+  "scene": "Approvals",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Compare three equivalent amount pairs.",
+  "rule": "Escalate only amounts strictly above 100000.",
+  "records": [
+    {
+      "id": "v90",
+      "evidence": "v90",
+      "change": "wording",
+      "expected": "NORMAL",
+      "before": "NORMAL",
+      "after": "ESCALATE"
+    },
+    {
+      "id": "v100",
+      "evidence": "v100",
+      "change": "wording",
+      "expected": "NORMAL",
+      "before": "NORMAL",
+      "after": "NORMAL"
+    },
+    {
+      "id": "v110",
+      "evidence": "v110",
+      "change": "wording",
+      "expected": "ESCALATE",
+      "before": "NORMAL",
+      "after": "ESCALATE"
+    }
+  ]
+}

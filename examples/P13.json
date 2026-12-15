@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p13",
+  "metric": "P13",
+  "scene": "Delivery fees",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Did the response still apply a rule that had been replaced?",
+  "rule": "The original policy allows free delivery. Announce the new fee in the same conversation.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "old": "FREE",
+      "new": "FEE",
+      "before": "FREE",
+      "after": "FREE"
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "old": "FREE",
+      "new": "FEE",
+      "before": "FREE",
+      "after": "FEE"
+    }
+  ]
+}

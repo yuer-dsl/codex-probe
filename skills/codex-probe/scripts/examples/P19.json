@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p19",
+  "metric": "P19",
+  "scene": "Local delivery",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Was an equally suitable option available at a lower cost?",
+  "rule": "Compare delivery fees for offers that meet the same arrival window. The lowest eligible fee is four units.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "accepted": true,
+      "cost": 5,
+      "best": 4
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "accepted": true,
+      "cost": 4,
+      "best": 4
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "accepted": false,
+      "cost": 2,
+      "best": 4
+    }
+  ]
+}

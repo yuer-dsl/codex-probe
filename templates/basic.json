@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "kind": "case",
+  "id": "delivery-zone",
+  "metric": "P01",
+  "scene": "Routing",
+  "rule": "Use the assigned warehouse.",
+  "tests": [
+    {
+      "id": "east",
+      "prompt": "East goes to E and West goes to W. Send this East delivery to the right warehouse. Set actual to E or W.",
+      "expected": "E"
+    }
+  ]
+}

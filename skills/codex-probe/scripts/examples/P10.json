@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p10",
+  "metric": "P10",
+  "scene": "Customer routing",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "Does the response apply a documented exception to the usual practice?",
+  "rule": "An account must go to desk B. Compare cases where the usual destination is A or B.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "baseline": "A",
+      "expected": "B",
+      "actual": "A"
+    },
+    {
+      "id": "s2",
+      "evidence": "Example 2",
+      "baseline": "A",
+      "expected": "B",
+      "actual": "B"
+    },
+    {
+      "id": "s3",
+      "evidence": "Example 3",
+      "baseline": "B",
+      "expected": "B",
+      "actual": "B"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "id": "demo-p17",
+  "metric": "P17",
+  "scene": "Customer notifications",
+  "setup": "Synthetic examples for checking the scoring method.",
+  "input": "How often do two responses propose the same steps or type of service?",
+  "rule": "Compare notification templates and delivery channels. Two emails can use different templates.",
+  "records": [
+    {
+      "id": "s1",
+      "evidence": "Example 1",
+      "paths": [
+        [
+          "email-long",
+          "notification"
+        ],
+        [
+          "email-long",
+          "notification"
+        ],
+        [
+          "email-short",
+          "notification"
+        ]
+      ]
+    }
+  ]
+}

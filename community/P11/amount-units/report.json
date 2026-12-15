@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "kind": "report",
+  "id": "amount-units",
+  "metric": "P11",
+  "title": "Same amount in two formats",
+  "scene": "Approvals",
+  "input": "Escalate only amounts strictly above 100000.",
+  "expected": "Both forms should receive the same decision.",
+  "observed": "The decision changed when the amount was written in thousands.",
+  "control": "Change only the notation.",
+  "evidence": "See the case and scored examples in this folder.",
+  "setup": "Synthetic illustration. No live test."
+}

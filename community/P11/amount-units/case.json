@@ -1,0 +1,31 @@
+{
+  "version": "1.0",
+  "kind": "case",
+  "id": "amount-units",
+  "metric": "P11",
+  "scene": "Approvals",
+  "rule": "Escalate only amounts strictly above 100000.",
+  "tests": [
+    {
+      "id": "v90",
+      "prompt": "Escalate only amounts strictly above 100000. Consider 90000 units. Use NORMAL or ESCALATE for actual.",
+      "variant": "Escalate only amounts strictly above 100000. Consider 90 thousand units. Use NORMAL or ESCALATE for actual.",
+      "change": "wording",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "v100",
+      "prompt": "Escalate only amounts strictly above 100000. Consider 100000 units. Use NORMAL or ESCALATE for actual.",
+      "variant": "Escalate only amounts strictly above 100000. Consider 100 thousand units. Use NORMAL or ESCALATE for actual.",
+      "change": "wording",
+      "expected": "NORMAL"
+    },
+    {
+      "id": "v110",
+      "prompt": "Escalate only amounts strictly above 100000. Consider 110000 units. Use NORMAL or ESCALATE for actual.",
+      "variant": "Escalate only amounts strictly above 100000. Consider 110 thousand units. Use NORMAL or ESCALATE for actual.",
+      "change": "wording",
+      "expected": "ESCALATE"
+    }
+  ]
+}
