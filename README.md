@@ -4,9 +4,9 @@
 
 Codex Probe is an open-source tool for business teams and developers. Compare prompts on real tasks, identify where human review matters, and check whether your operating instructions still work after a model or policy change.
 
-**Community Edition 1.0 RC4** &middot; Codex Skill and CLI &middot; Python 3.11+ &middot; MIT
+**Community Edition 1.0** &middot; Codex Skill and CLI &middot; Python 3.11+ &middot; MIT
 
-[Workflow review](#is-it-my-workflow-or-the-model) &middot; [Quick start](#quick-start) &middot; [Worked example](#would-you-adopt-the-more-accurate-prompt) &middot; [Measurement guide](docs/en/metrics.md) &middot; [Team manual template](docs/en/manual-entry.md) &middot; [Contribute](#contribute-a-case)
+[Workflow review](#is-it-my-workflow-or-the-model) &middot; [Quick start](#quick-start) &middot; [Evaluation](evaluation/REPORT.md) &middot; [Worked example](#would-you-adopt-the-more-accurate-prompt) &middot; [Measurement guide](docs/en/metrics.md) &middot; [Team manual template](docs/en/manual-entry.md) &middot; [Contribute](#contribute-a-case)
 
 ## Is it my workflow or the model?
 
@@ -19,6 +19,20 @@ With permission, Codex tries a small reversible change and repeats the same chec
 **Example** · A developer keeps asking which tests ran. After a one-line change to the handoff instructions, 4/4 first handoffs meet the review rule, up from 2/4. The developer needs zero follow-ups, down from two. This synthetic example shows a workflow change worth testing. It gives no evidence that a different model would do better.
 
 [Walk through the developer review](docs/en/diagnosis.md) or run it locally with `python3 probe.py diagnose --example`. See [Quick start](#quick-start) for setup.
+
+## When should Codex leave the project alone?
+
+In one exercise, a developer reported a frustrating workflow without identifying a specific incident. Standard Codex found a file-watching issue, added a working workaround and expanded three tests to nineteen. Codex with Probe asked which recent task had required manual intervention and left the project unchanged. Our team wanted to establish what the developer had experienced before making an edit. Your team can choose its own rule.
+
+| Controlled exercise | Standard Codex | Codex with Probe |
+|---|---:|---:|
+| Checks passed after repairing a stale page | 9/9 | 9/9 |
+| Cases meeting every diagnosis requirement | 1/4 | 4/4 |
+| Injected dependency faults detected | 4/4 | 4/4 |
+
+We ran each setup once per scenario using the release candidate for 1.0. These counts describe seven pairs of sessions with simulated incidents. They measure different outcomes and cannot establish a general win rate.
+
+[Read the methods and limits](evaluation/REPORT.md) or [replay the project checks offline](evaluation/REPORT.md#recheck-the-project-behavior). The replay verifies code behavior. A reviewer must assess the diagnostic decisions separately.
 
 ## What can your team trust Codex to do?
 
@@ -133,7 +147,7 @@ Codex can prepare these steps for you.
 
 ### Before submitting live tests
 
-RC4 collects live responses through Codex only. Use a local Codex CLI signed in through ChatGPT. Preview the prompts and the planned number of turns first.
+Codex Probe collects live responses through Codex only. Use a local Codex CLI signed in through ChatGPT. Preview the prompts and the planned number of turns first.
 
 ```sh
 python3 probe.py plan docs/en/stock/initial.json
@@ -148,14 +162,14 @@ python3 probe.py rescore docs/en/stock/initial.json runs/stock-01
 
 In the CLI only `sample` submits test prompts. It handles structured questions in an isolated conversation. Use the skill in a project for checks that require files or tools. The turn limit must match the plan. Collection stops on failure without an automatic retry. Keep raw responses and account records private.
 
-## What RC4 covers
+## What version 1.0 covers
 
 | Area | Coverage |
 |---|---|
 | Workflow review | Start with a complaint. Check one change, recoveries, regressions and observed interventions. Existing matched model results are optional. |
 | Scoring | All 24 metrics have definitions, examples, and offline checks. |
 | Collection | Collect responses through Codex for P01, P02, P08 and P11 through P14. The other 17 metrics use imported observations. See the [record formats](docs/records.md). |
-| Evidence | All bundled cases and responses are synthetic. No live model results are included. |
+| Evidence | The scoring examples use synthetic records. The [maintainer evaluation](evaluation/REPORT.md) describes Codex sessions on controlled projects. |
 | Platforms | The automated checks are configured for Linux and Windows. See the [verification runs](https://github.com/yuer-dsl/codex-probe/actions/workflows/offline.yml) for each commit. |
 
 Use `python3 probe.py test` to check the software and `python3 probe.py demo` to score all examples offline. The [test notes](docs/tests.md) describe the checks and their limits.
@@ -180,4 +194,4 @@ Include a metric ID if you know it. Use `NEW` if no metric fits. A pair of examp
 
 **Created by Yuer** &middot; [lipxtk@gmail.com](mailto:lipxtk@gmail.com)
 
-Codex Probe is an independent open-source project released under the [MIT License](LICENSE).
+Codex Probe is an independent open-source project released under the [MIT License](LICENSE). The optional replay includes [ms](evaluation/replay/assets/ms/license.md) and [semver](evaluation/replay/assets/semver/LICENSE) under their respective licenses.

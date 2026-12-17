@@ -28,7 +28,8 @@ def source(s):
 
 
 def main():
-    ap=argparse.ArgumentParser(description='Codex Probe Community 1.0 RC4 (offline by default)')
+    ap=argparse.ArgumentParser(description='Codex Probe Community 1.0 (offline by default)')
+    ap.add_argument("--version", action="version", version="Codex Probe 1.0.0")
     sp=ap.add_subparsers(dest="action")
     review=sp.add_parser("diagnose",help="Investigate an unclear workflow or model issue offline")
     review.add_argument("folder",type=Path,nargs="?",help="Completed review directory")

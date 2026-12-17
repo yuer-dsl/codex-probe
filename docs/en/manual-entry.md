@@ -1,6 +1,6 @@
 # Team manual entry
 
-Use one copy per workflow and decision. Replace the prompts in brackets before sharing the entry with operators. Keep sensitive case evidence in your own approved records.
+Use one copy per workflow and decision. Replace the prompts in brackets before sharing the entry with your team. Keep sensitive case evidence in your own approved records.
 
 ## [Task name]
 
@@ -17,7 +17,7 @@ Use one copy per workflow and decision. Replace the prompts in brackets before s
 | What requires a person? | [Name the action and who may approve it.] |
 | What information is required? | [List the exact records or fields.] |
 | What if a required item is missing? | [State what to flag and who takes over.] |
-| What must the operator check? | [Give a concrete exception, boundary or example.] |
+| What must the reviewer check? | [Give a concrete exception, boundary or example.] |
 
 ### Acceptance criteria
 

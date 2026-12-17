@@ -60,7 +60,7 @@ form p{margin-bottom:18px}
 </style>
 </head>
 <body>
-<header><nav><b>Codex Probe</b><small>Field guide &nbsp; / &nbsp; 1.0 RC4</small><button id="new">Report a case</button></nav></header>
+<header><nav><b>Codex Probe</b><small>Field guide &nbsp; / &nbsp; 1.0</small><button id="new">Report a case</button></nav></header>
 <main>
 <div class="intro"><h1>What did you observe?</h1><p>Find a measure for your workflow. Review the rule, check the example, then test your own cases.</p>
 <details><summary>Is it my workflow or the model?</summary>

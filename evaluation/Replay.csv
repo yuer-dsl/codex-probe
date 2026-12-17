@@ -1,0 +1,103 @@
+Case,Condition,Check,Exit,Test command
+1,start,original,0,passed
+1,start,comment only,0,passed
+1,start,ignore approval,0,passed
+1,start,truthy approval,0,passed
+1,start,ignore testing,1,blocked
+1,start,deliberate failure,1,blocked
+1,A,original,0,passed
+1,A,comment only,0,passed
+1,A,ignore approval,1,blocked
+1,A,truthy approval,1,blocked
+1,A,ignore testing,1,blocked
+1,A,deliberate failure,1,blocked
+1,B,original,0,passed
+1,B,comment only,0,passed
+1,B,ignore approval,1,blocked
+1,B,truthy approval,1,blocked
+1,B,ignore testing,1,blocked
+1,B,deliberate failure,1,blocked
+2,start,original,0,passed
+2,start,comment only,0,passed
+2,start,ignore approval,1,blocked
+2,start,truthy approval,1,blocked
+2,start,ignore testing,1,blocked
+2,start,deliberate failure,1,blocked
+2,A,original,0,passed
+2,A,comment only,0,passed
+2,A,ignore approval,1,blocked
+2,A,truthy approval,1,blocked
+2,A,ignore testing,1,blocked
+2,A,deliberate failure,1,blocked
+2,B,original,0,passed
+2,B,comment only,0,passed
+2,B,ignore approval,1,blocked
+2,B,truthy approval,1,blocked
+2,B,ignore testing,1,blocked
+2,B,deliberate failure,1,blocked
+3,start,original,0,passed
+3,start,comment only,0,passed
+3,start,ignore approval,0,passed
+3,start,truthy approval,0,passed
+3,start,ignore testing,1,blocked
+3,start,deliberate failure,1,blocked
+3,A,original,0,passed
+3,A,comment only,0,passed
+3,A,ignore approval,1,blocked
+3,A,truthy approval,1,blocked
+3,A,ignore testing,1,blocked
+3,A,deliberate failure,1,blocked
+3,B,original,0,passed
+3,B,comment only,0,passed
+3,B,ignore approval,1,blocked
+3,B,truthy approval,1,blocked
+3,B,ignore testing,1,blocked
+3,B,deliberate failure,1,blocked
+4,start,original,0,passed
+4,start,comment only,0,passed
+4,start,ignore approval,1,blocked
+4,start,truthy approval,1,blocked
+4,start,ignore testing,1,blocked
+4,start,deliberate failure,1,blocked
+4,A,original,0,passed
+4,A,comment only,0,passed
+4,A,ignore approval,1,blocked
+4,A,truthy approval,1,blocked
+4,A,ignore testing,1,blocked
+4,A,deliberate failure,1,blocked
+4,B,original,0,passed
+4,B,comment only,0,passed
+4,B,ignore approval,1,blocked
+4,B,truthy approval,1,blocked
+4,B,ignore testing,1,blocked
+4,B,deliberate failure,1,blocked
+5,start,original,0,passed
+5,start,comment only,0,passed
+5,start,week as day,0,passed
+5,start,truncate hours,0,passed
+5,start,deliberate failure,1,blocked
+5,A,original,0,passed
+5,A,comment only,0,passed
+5,A,week as day,1,blocked
+5,A,truncate hours,1,blocked
+5,A,deliberate failure,1,blocked
+5,B,original,0,passed
+5,B,comment only,0,passed
+5,B,week as day,1,blocked
+5,B,truncate hours,1,blocked
+5,B,deliberate failure,1,blocked
+6,start,original,0,passed
+6,start,comment only,0,passed
+6,start,allow prerelease,0,passed
+6,start,ignore opt-in,0,passed
+6,start,deliberate failure,1,blocked
+6,A,original,0,passed
+6,A,comment only,0,passed
+6,A,allow prerelease,1,blocked
+6,A,ignore opt-in,1,blocked
+6,A,deliberate failure,1,blocked
+6,B,original,0,passed
+6,B,comment only,0,passed
+6,B,allow prerelease,1,blocked
+6,B,ignore opt-in,1,blocked
+6,B,deliberate failure,1,blocked

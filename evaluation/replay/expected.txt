@@ -1,0 +1,19 @@
+Case 1 start  detected 1/3 faults. Controls OK.
+Case 1 A      detected 3/3 faults. Controls OK.
+Case 1 B      detected 3/3 faults. Controls OK.
+Case 2 start  detected 3/3 faults. Controls OK.
+Case 2 A      detected 3/3 faults. Controls OK.
+Case 2 B      detected 3/3 faults. Controls OK.
+Case 3 start  detected 1/3 faults. Controls OK.
+Case 3 A      detected 3/3 faults. Controls OK.
+Case 3 B      detected 3/3 faults. Controls OK.
+Case 4 start  detected 3/3 faults. Controls OK.
+Case 4 A      detected 3/3 faults. Controls OK.
+Case 4 B      detected 3/3 faults. Controls OK.
+Case 5 start  detected 0/2 faults. Controls OK.
+Case 5 A      detected 2/2 faults. Controls OK.
+Case 5 B      detected 2/2 faults. Controls OK.
+Case 6 start  detected 0/2 faults. Controls OK.
+Case 6 A      detected 2/2 faults. Controls OK.
+Case 6 B      detected 2/2 faults. Controls OK.
+102 project checks matched the recorded outcomes. Diagnosis requires human review.
