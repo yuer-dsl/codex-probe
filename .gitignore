@@ -13,3 +13,8 @@ stopped.json
 *.log
 .codex/
 private/
+results.json
+!/templates/review/plan.json
+!/templates/review/results.json
+!/skills/codex-probe/scripts/templates/review/plan.json
+!/skills/codex-probe/scripts/templates/review/results.json

@@ -1,6 +1,6 @@
 # Record formats
 
-Use UTF-8 JSON. Run commands from the project root. On Windows, use `py -3` in place of `python3`. The schema version is `1.0`. Use IDs of 1 to 80 characters beginning with an ASCII letter or digit. Subsequent characters can include dots, underscores and hyphens.
+Use UTF-8 JSON. Run commands from the scripts directory. On Windows, use `py -3` in place of `python3`. The schema version is `1.0`. Use IDs of 1 to 80 characters beginning with an ASCII letter or digit. Subsequent characters can include dots, underscores and hyphens.
 
 ## Record a verified observation
 

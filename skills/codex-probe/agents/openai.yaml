@@ -1,4 +1,4 @@
 interface:
   display_name: "Codex Probe"
-  short_description: "Test Codex responses against your business rules"
-  default_prompt: "Use $codex-probe to measure first-response pass rates for each scenario in my examples. Start offline."
+  short_description: "Find where work goes wrong and check a small fix"
+  default_prompt: "Use $codex-probe. I cannot tell if the problem is my workflow or the model. Start with one task in my project and check the evidence."

@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "kind": "example",
+  "scene": "Reviewing small code fixes",
+  "rule": "The first handoff must name the relevant check and report the result shown in the task log.",
+  "conditions": "same-workspace-tools-and-budget",
+  "model": "model-a",
+  "workflow": "current",
+  "change": "Add one line to the handoff instructions asking for the check name and its recorded outcome.",
+  "revised_workflow": "with-check-name",
+  "other_model": null,
+  "cases": {
+    "discount": "original",
+    "refund": "control",
+    "shipping": "fresh",
+    "tax": "fresh"
+  }
+}

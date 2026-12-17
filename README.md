@@ -4,9 +4,21 @@
 
 Codex Probe is an open-source tool for business teams and developers. Compare prompts on real tasks, identify where human review matters, and check whether your operating instructions still work after a model or policy change.
 
-**Community Edition 1.0 RC3** &middot; Codex Skill and CLI &middot; Python 3.11+ &middot; MIT
+**Community Edition 1.0 RC4** &middot; Codex Skill and CLI &middot; Python 3.11+ &middot; MIT
 
-[Quick start](#quick-start) &middot; [Worked example](#would-you-adopt-the-more-accurate-prompt) &middot; [Measurement guide](docs/en/metrics.md) &middot; [Team manual template](docs/en/manual-entry.md) &middot; [Contribute](#contribute-a-case)
+[Workflow review](#is-it-my-workflow-or-the-model) &middot; [Quick start](#quick-start) &middot; [Worked example](#would-you-adopt-the-more-accurate-prompt) &middot; [Measurement guide](docs/en/metrics.md) &middot; [Team manual template](docs/en/manual-entry.md) &middot; [Contribute](#contribute-a-case)
+
+## Is it my workflow or the model?
+
+> $codex-probe I keep having to step in. I can't tell if it's my workflow or the model. Can you find out?
+
+Start with those words in your project. You don't need to diagnose the problem or choose a metric. Codex looks for one recent task it can inspect, checks what you expected and identifies where the work fell short. If it cannot find an example, it asks for one.
+
+With permission, Codex tries a small reversible change and repeats the same checks. It also tries fresh work and checks for new failures. You get a practical recommendation, the evidence behind it and any remaining uncertainty. If another model has already done the same work under matched conditions, you can review those results separately. You can get started with Codex alone.
+
+**Example** · A developer keeps asking which tests ran. After a one-line change to the handoff instructions, 4/4 first handoffs meet the review rule, up from 2/4. The developer needs zero follow-ups, down from two. This synthetic example shows a workflow change worth testing. It gives no evidence that a different model would do better.
+
+[Walk through the developer review](docs/en/diagnosis.md) or run it locally with `python3 probe.py diagnose --example`. See [Quick start](#quick-start) for setup.
 
 ## What can your team trust Codex to do?
 
@@ -27,6 +39,10 @@ Document that decision in your team's manual. It should tell the next person whi
 
 On GitHub, choose **Code → Download ZIP** and extract the project. You can explore all 24 metrics offline without an account or API key.
 
+### Start with your own project
+
+Ask Codex to install the complete `skills/codex-probe/` directory from the repository as a personal skill. Keep `scripts/` and `references/` alongside `SKILL.md`. Try the request above in a project where Codex can inspect the relevant files. The skill guides the investigation. The local CLI prepares a plan and checks the recorded evidence. Project permissions and normal Codex usage still apply.
+
 ### Start with one business question
 
 Open [index.html](index.html) locally to search the 24 metrics, inspect examples, or prepare a case for review. Search for **first response** to find P01. Within each scenario, divide the number of tasks that passed on the first response by the number of distinct tasks planned. Count timeouts in the denominator. A later correction cannot replace the first response.
@@ -41,11 +57,11 @@ python3 probe.py score templates/first-response.json
 
 ### Ask Codex to examine a few cases
 
-Ask Codex to install the complete `skills/codex-probe/` directory from the repository as a personal skill. Keep `scripts/` and `references/` alongside `SKILL.md`. Then try this request.
+If you already know which action went wrong, start with that example.
 
 > $codex-probe Our warehouse raises an alert only when stock is below the threshold. With a threshold of 30, the first responses correctly stated the rule but raised alerts at both 29 and 30. Identify the error, suggest one small prompt change, and design a comparison using fresh cases. Keep the output format fixed. Show me the plan only. Do not run live tests.
 
-For your own test, supply the original prompt, the first response, the expected action, and the error your team most wants to avoid. A single failure is enough to investigate. Estimating its frequency takes a representative set of cases.
+If available, include the original prompt, the first response, the expected action, and the error your team most wants to avoid. A single failure is enough to investigate. Estimating its frequency takes a representative set of cases.
 
 ### Reproduce the example offline
 
@@ -108,6 +124,8 @@ The [guide to all 24 metrics](docs/en/metrics.md) gives the counting rules and l
 
 ## Run your own evaluation
 
+Codex can prepare these steps for you.
+
 1. **Define success first.** Choose one workflow, name its owner, and write down the allowed action and any error that would block release.
 2. **Choose the cases.** Include ordinary work, exceptions, and boundaries. For first-response rates, use distinct tasks in fresh sessions. Keep timeouts and interruptions in the planned count.
 3. **Change one thing.** Compare the same cases under the same conditions. Alternate which prompt goes first. Keep the first complete response even if a later attempt succeeds.
@@ -115,7 +133,7 @@ The [guide to all 24 metrics](docs/en/metrics.md) gives the counting rules and l
 
 ### Before submitting live tests
 
-RC3 collects live responses through Codex only. Use a local Codex CLI signed in through ChatGPT. Preview the prompts and the planned number of turns first.
+RC4 collects live responses through Codex only. Use a local Codex CLI signed in through ChatGPT. Preview the prompts and the planned number of turns first.
 
 ```sh
 python3 probe.py plan docs/en/stock/initial.json
@@ -128,16 +146,17 @@ python3 probe.py sample docs/en/stock/initial.json --allow-turns 2 --out runs/st
 python3 probe.py rescore docs/en/stock/initial.json runs/stock-01
 ```
 
-Only `sample` submits test prompts. The turn limit must match the plan. Collection stops on failure without an automatic retry. Keep raw responses and account records private.
+In the CLI only `sample` submits test prompts. It handles structured questions in an isolated conversation. Use the skill in a project for checks that require files or tools. The turn limit must match the plan. Collection stops on failure without an automatic retry. Keep raw responses and account records private.
 
-## What RC3 covers
+## What RC4 covers
 
 | Area | Coverage |
 |---|---|
+| Workflow review | Start with a complaint. Check one change, recoveries, regressions and observed interventions. Existing matched model results are optional. |
 | Scoring | All 24 metrics have definitions, examples, and offline checks. |
 | Collection | Collect responses through Codex for P01, P02, P08 and P11 through P14. The other 17 metrics use imported observations. See the [record formats](docs/records.md). |
 | Evidence | All bundled cases and responses are synthetic. No live model results are included. |
-| Platforms | The 41 offline tests run on Linux and Windows in GitHub Actions. See the [verification runs](https://github.com/yuer-dsl/codex-probe/actions/workflows/offline.yml) for each commit. |
+| Platforms | The automated checks are configured for Linux and Windows. See the [verification runs](https://github.com/yuer-dsl/codex-probe/actions/workflows/offline.yml) for each commit. |
 
 Use `python3 probe.py test` to check the software and `python3 probe.py demo` to score all examples offline. The [test notes](docs/tests.md) describe the checks and their limits.
 

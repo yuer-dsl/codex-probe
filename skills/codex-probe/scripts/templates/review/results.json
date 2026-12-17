@@ -1,0 +1,85 @@
+{
+  "plan_sha256": "644b67c55be9eee408c396a750c224a47b21667fdcfb2d28ceb2d70016433cb3",
+  "records": [
+    {
+      "case": "discount",
+      "arm": "current",
+      "model": "model-a",
+      "workflow": "current",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "fail",
+      "evidence": "review-1",
+      "interventions": 1
+    },
+    {
+      "case": "discount",
+      "arm": "changed",
+      "model": "model-a",
+      "workflow": "with-check-name",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-2",
+      "interventions": 0
+    },
+    {
+      "case": "refund",
+      "arm": "changed",
+      "model": "model-a",
+      "workflow": "with-check-name",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-3",
+      "interventions": 0
+    },
+    {
+      "case": "refund",
+      "arm": "current",
+      "model": "model-a",
+      "workflow": "current",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-4",
+      "interventions": 0
+    },
+    {
+      "case": "shipping",
+      "arm": "current",
+      "model": "model-a",
+      "workflow": "current",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "fail",
+      "evidence": "review-5",
+      "interventions": 1
+    },
+    {
+      "case": "shipping",
+      "arm": "changed",
+      "model": "model-a",
+      "workflow": "with-check-name",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-6",
+      "interventions": 0
+    },
+    {
+      "case": "tax",
+      "arm": "changed",
+      "model": "model-a",
+      "workflow": "with-check-name",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-7",
+      "interventions": 0
+    },
+    {
+      "case": "tax",
+      "arm": "current",
+      "model": "model-a",
+      "workflow": "current",
+      "conditions": "same-workspace-tools-and-budget",
+      "status": "pass",
+      "evidence": "review-8",
+      "interventions": 0
+    }
+  ]
+}

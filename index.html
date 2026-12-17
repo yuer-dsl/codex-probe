@@ -60,9 +60,15 @@ form p{margin-bottom:18px}
 </style>
 </head>
 <body>
-<header><nav><b>Codex Probe</b><small>Field guide &nbsp; / &nbsp; 1.0 RC3</small><button id="new">Report a case</button></nav></header>
+<header><nav><b>Codex Probe</b><small>Field guide &nbsp; / &nbsp; 1.0 RC4</small><button id="new">Report a case</button></nav></header>
 <main>
-<div class="intro"><h1>What did you observe?</h1><p>Find a measure for your workflow. Review the rule, check the example, then test your own cases.</p></div>
+<div class="intro"><h1>What did you observe?</h1><p>Find a measure for your workflow. Review the rule, check the example, then test your own cases.</p>
+<details><summary>Is it my workflow or the model?</summary>
+<p>Start with one task where you had to step in. In your project, try this request.</p>
+<pre>$codex-probe I cannot tell if the problem is my workflow or the model. Check one recent task and try a small change.</pre>
+<p>Keep the acceptance check fixed. Report what improved and what broke. A failed change leaves the cause open. Use the offline example to see the comparison without sending a prompt.</p>
+<pre>python3 probe.py diagnose --example</pre>
+</details></div>
 <div class="layout">
 <aside><input id="search" placeholder="Search first response, P08, votes..." aria-label="Search metrics" type="search"><div id="count" role="status"></div><div id="items"></div></aside>
 <article id="card" aria-live="polite">

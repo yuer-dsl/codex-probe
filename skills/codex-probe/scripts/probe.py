@@ -10,6 +10,7 @@ from common import ROOT, read, need, write
 from scoring import REGISTRY, score
 from intake import check_issue, find
 import runner
+import diagnosis
 
 
 def route(d):
@@ -27,8 +28,13 @@ def source(s):
 
 
 def main():
-    ap=argparse.ArgumentParser(description='Codex Probe Community 1.0 RC3 (offline by default)')
+    ap=argparse.ArgumentParser(description='Codex Probe Community 1.0 RC4 (offline by default)')
     sp=ap.add_subparsers(dest="action")
+    review=sp.add_parser("diagnose",help="Investigate an unclear workflow or model issue offline")
+    review.add_argument("folder",type=Path,nargs="?",help="Completed review directory")
+    review.add_argument("--example",action="store_true",help="Use synthetic developer records")
+    review.add_argument("--prepare",type=Path,metavar="PLAN",help="Prepare a local comparison")
+    review.add_argument("--out",type=Path,help="New private comparison directory")
     sp.add_parser("list",help='List all metrics')
     sp.add_parser("demo",help='Score 24 examples')
     sp.add_parser("test",help='Run offline tests')
@@ -65,7 +71,15 @@ def main():
         codex_io.doctor()
         print('Empty thread only. Account inference was not tested.')
         return 0
-    if action=="show":
+    if action=="diagnose":
+        need(sum(x is not None for x in (a.folder,a.prepare))+int(a.example)<=1
+             and (a.prepare is None)==(a.out is None),
+             "Use diagnose alone, --example, --prepare PLAN --out NEW_FOLDER or a review folder.")
+        if a.prepare is not None:
+            out=diagnosis.prepare(read(a.prepare),a.out)
+        else:
+            out=diagnosis.diagnose(a.folder,a.example)
+    elif action=="show":
         d=read(ROOT/"examples"/(a.metric+".json"))
         out={"metric":REGISTRY[a.metric],"example":d,"example_only":score(d)["results"]}
     elif action=="issue":

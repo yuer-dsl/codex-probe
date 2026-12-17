@@ -1,6 +1,6 @@
 # Codex Probe measurement guide
 
-Community Edition 1.0 RC3. Choose a metric for the decision you need to make. Keep results separate by workflow, test conditions and sample source.
+Community Edition 1.0 RC4. Choose a metric for the decision you need to make. Keep results separate by workflow, test conditions and sample source.
 
 ## Before you score
 

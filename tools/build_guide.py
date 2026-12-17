@@ -7,10 +7,12 @@ root = tools.parent
 sys.path.insert(0, str(root))
 from common import read
 from scoring import score
+from tools.bundle import verify_examples
 
 def encode(item):
     return json.dumps(item, ensure_ascii=True, separators=(",", ":")).replace("<", "\\u003c")
 
+verify_examples()
 metrics = read(root / "registry.json")
 for metric in metrics:
     example = read(root / "examples" / (metric["id"] + ".json"))

@@ -150,7 +150,7 @@ class Client:
                 early.append(msg)
 
     def init(self):
-        r=self.rpc("initialize",{"clientInfo":{"name":"codex_probe","version":"1.0.0-rc3"}})
+        r=self.rpc("initialize",{"clientInfo":{"name":"codex_probe","version":"1.0.0-rc4"}})
         self.send({"method":"initialized","params":{}})
         need(isinstance(r.get("userAgent"),str),'Invalid Codex initialization response')
         return r.get("platformOs","unknown")

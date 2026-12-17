@@ -25,3 +25,7 @@ The [amount example](community/P11/amount-units) contains a report, paired tasks
 Document the unit, denominator, comparison and handling of missing cases. Favor a new example under an existing ID when only the business domain changes. Discuss changes to formulas and record formats before replacing existing definitions. Provide independent expected values and both a passing and a failing case.
 
 Run `python3 probe.py test`, `python3 tools/build_guide.py` and `python3 tools/bundle.py` after updating source files. Verify the result with `python3 tools/bundle.py --check`. Contributions use the [MIT License](LICENSE).
+
+## Keep reviews local
+
+Place working records under an ignored private directory. Run the bundle check on a clean release tree. The public skill includes a fixed list of scripts, templates, examples and guides. Review any change to the examples before updating the fixture digest in the bundler. Never replace a bundled example with a team report.
