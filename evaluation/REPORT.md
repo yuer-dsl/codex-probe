@@ -1,6 +1,6 @@
 # When should Codex leave the project alone?
 
-Yuer · Evaluated build 1.0 RC4 · December 18, 2026 · lipxtk@gmail.com
+[Codex Probe by Yuer](https://github.com/yuer-dsl/codex-probe) · Evaluated build 1.0 RC4 · December 18, 2026 · lipxtk@gmail.com
 
 I maintain [Codex Probe](https://github.com/yuer-dsl/codex-probe). I ran a controlled comparison to see what the project adds when a developer has a complaint but no diagnosis. I helped define the rubric in advance. This is a maintainer evaluation with one run per condition per scenario.
 

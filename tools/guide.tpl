@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
-<title>Codex Probe | Measurement guide</title>
+<title>Codex Probe by Yuer | Measurement guide</title>
 <style>
 :root{--ink:#152f2d;--green:#00624d;--muted:#506763;--rule:#d8e2dd;--bg:#f5f7f4}
 *{box-sizing:border-box}
@@ -15,6 +15,7 @@ nav,.row{display:flex;align-items:center;gap:12px;justify-content:space-between;
 nav{padding-block:18px}
 header b{font-size:21px;letter-spacing:-.7px}
 small,.code{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase}
+header b span{font-weight:400;font-size:16px;color:#b8dfce;letter-spacing:0;white-space:nowrap}
 header small{color:#b8dfce}
 h1,h2,h3,p{margin:0}
 h1{letter-spacing:-.04em;font-size:clamp(30px,4vw,46px);line-height:1.15}
@@ -60,7 +61,7 @@ form p{margin-bottom:18px}
 </style>
 </head>
 <body>
-<header><nav><b>Codex Probe</b><small>Field guide &nbsp; / &nbsp; 1.0</small><button id="new">Report a case</button></nav></header>
+<header><nav><b>Codex Probe <span>by Yuer</span></b><small>Field guide &nbsp; / &nbsp; 1.0</small><button id="new">Report a case</button></nav></header>
 <main>
 <div class="intro"><h1>What did you observe?</h1><p>Find a measure for your workflow. Review the rule, check the example, then test your own cases.</p>
 <details><summary>Is it my workflow or the model?</summary>
@@ -82,7 +83,7 @@ form p{margin-bottom:18px}
 <article id="empty" hidden><h2>No matching measure</h2><p>Describe one case where the expected and actual decisions differ. You can propose a new measure without writing code.</p><button id="suggest">Propose a measure</button></article>
 </div>
 </main>
-<footer>Yuer &nbsp; / &nbsp; <a href="mailto:lipxtk@gmail.com" style="color:inherit">lipxtk@gmail.com</a> &nbsp; / &nbsp; Independent project &nbsp; / &nbsp; Offline guide. All examples are synthetic. Files stay on this device.</footer>
+<footer>Created by Yuer &nbsp; / &nbsp; <a href="mailto:lipxtk@gmail.com" style="color:inherit">lipxtk@gmail.com</a> &nbsp; / &nbsp; Independent project &nbsp; / &nbsp; Offline guide. All examples are synthetic. Files stay on this device.</footer>
 <dialog id="dialog"><form id="form">
 <div class="row"><h2>Report a case</h2><button type="button" id="close">Close</button></div>
 <p>Use fictitious details. Omit customer data, private links, credentials and raw conversations. This form saves local files only.</p>

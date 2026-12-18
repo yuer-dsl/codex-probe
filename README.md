@@ -1,6 +1,8 @@
 # Codex Probe
 
-**Turn your team's test results into a Codex user manual.**
+**by [Yuer](https://github.com/yuer-dsl)**
+
+*Turn your team's test results into a Codex user manual.*
 
 Codex Probe is an open-source tool for business teams and developers. Compare prompts on real tasks, identify where human review matters, and check whether your operating instructions still work after a model or policy change.
 
@@ -192,6 +194,6 @@ Include a metric ID if you know it. Use `NEW` if no metric fits. A pair of examp
 
 ## Author and license
 
-**Created by Yuer** &middot; [lipxtk@gmail.com](mailto:lipxtk@gmail.com)
+**Created by [Yuer](https://github.com/yuer-dsl)** &middot; [lipxtk@gmail.com](mailto:lipxtk@gmail.com)
 
 Codex Probe is an independent open-source project released under the [MIT License](LICENSE). The optional replay includes [ms](evaluation/replay/assets/ms/license.md) and [semver](evaluation/replay/assets/semver/LICENSE) under their respective licenses.
